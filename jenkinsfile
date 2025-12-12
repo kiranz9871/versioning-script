@@ -1,0 +1,33 @@
+pipeline {
+    agent any
+    environment {
+        name = 'kiran'
+    }
+    stages {
+        stage('test') {
+            steps {
+                sh '''
+                pwd
+                ls
+                '''
+            }
+        }
+        stage('build') {
+            steps {
+                echo 'build'
+                sh 'echo "${name}"'
+            }
+        }
+        stage('deploy to test') {
+            steps {
+                echo 'deploy to test'
+                sleep 10
+            }
+        }
+        stage('deploy to prod') {
+            steps {
+                echo 'deploy to prod'
+            }
+        }
+    }
+}
